@@ -1,0 +1,20 @@
+<h1>{{ quiz.title }}</h1>
+<p>{{ quiz.description }}</p>
+<form method="post">
+  {% csrf_token %}
+  {% for q in questions %}
+    <p><b>{{ forloop.counter }}. {{ q.text }}</b></p>
+    {% if q.question_type == "single" %}
+      {% for opt in q.options %}
+        <label><input type="radio" name="q_{{ q.id }}" value="{{ opt }}"> {{ opt }}</label><br>
+      {% endfor %}
+    {% elif q.question_type == "multi" %}
+      {% for opt in q.options %}
+        <label><input type="checkbox" name="q_{{ q.id }}" value="{{ opt }}"> {{ opt }}</label><br>
+      {% endfor %}
+    {% else %}
+      <input type="text" name="q_{{ q.id }}">
+    {% endif %}
+  {% endfor %}
+  <p><button type="submit">Отправить</button></p>
+</form>

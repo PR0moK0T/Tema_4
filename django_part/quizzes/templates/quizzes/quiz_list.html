@@ -1,0 +1,6 @@
+<h1>Тесты</h1>
+{% for quiz in quizzes %}
+  <p><a href="{% url 'quiz_take' quiz.id %}">{{ quiz.title }}</a></p>
+{% empty %}
+  <p>Тестов пока нет. Создай их в админке.</p>
+{% endfor %}

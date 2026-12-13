@@ -1,0 +1,15 @@
+<h1>Результаты: {{ quiz.title }}</h1>
+{% for row in rows %}
+  <p>
+    <b>{{ row.question.text }}</b><br>
+    Твой ответ: {{ row.answer }}<br>
+    {% if row.error %}
+      Ошибка проверки: {{ row.error }}
+    {% elif row.is_correct %}
+      Верно
+    {% else %}
+      Неверно
+    {% endif %}
+  </p>
+{% endfor %}
+<p><a href="{% url 'quiz_list' %}">К списку тестов</a></p>
